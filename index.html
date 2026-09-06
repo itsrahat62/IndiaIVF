@@ -695,6 +695,36 @@ body.ai-open #toTop,body.ai-open #aiFab{opacity:0;pointer-events:none;transition
 .sidenav a{align-items:flex-start;padding-top:.5rem;padding-bottom:.5rem}
 .sidenav a>i{margin-top:.08rem}
 
+/* quick-answer table: stack question above answer on small screens */
+.tbl.qa table{width:100%}
+@media (max-width:700px){
+  .tbl.qa{overflow:visible}
+  .tbl.qa table,.tbl.qa tbody,.tbl.qa tr,.tbl.qa td{display:block;width:100%}
+  .tbl.qa tr{border:1px solid var(--line,#e3e6ea);border-radius:10px;
+    margin:0 0 .5rem;padding:.55rem .7rem;background:#fff}
+  .tbl.qa td{border:0;padding:0}
+  .tbl.qa td:first-child{font-size:.95rem;margin-bottom:.2rem}
+  .tbl.qa td:last-child{font-size:.9rem;color:var(--muted,#5d6672);line-height:1.5}
+}
+
+/* one-glance flow strip at the top of #steps */
+.flowstrip{margin:.9rem 0 .4rem}
+.flowstrip .fs-row{display:flex;flex-wrap:wrap;gap:.45rem;margin-bottom:.45rem}
+.flowstrip .fs-item{flex:1 1 8.5rem;min-width:8.5rem;position:relative;
+  background:#fff;border:1px solid var(--line,#e3e6ea);border-radius:10px;
+  padding:.5rem .6rem .5rem 2.1rem;line-height:1.3}
+.flowstrip .fs-item b{display:block;font-size:.92rem}
+.flowstrip .fs-item em{font-style:normal;font-size:.76rem;color:var(--muted,#5d6672)}
+.flowstrip .fs-n{position:absolute;left:.45rem;top:.5rem;width:1.35rem;height:1.35rem;
+  border-radius:50%;background:var(--accent,#0E6B5E);color:#fff;font-size:.76rem;font-weight:700;
+  display:flex;align-items:center;justify-content:center}
+.flowstrip .fs-item.hot{border-color:#f0c4c4;background:#fdf6f6}
+.flowstrip .fs-item.hot .fs-n{background:#a02020}
+.flowstrip .fs-n sup{font-size:.6em;line-height:1}
+@media (max-width:520px){
+  .flowstrip .fs-item{flex:1 1 100%;min-width:0}
+}
+
 </style>
 <script src="keys.js" defer onerror="void 0"></script>
 </head>
@@ -2740,9 +2770,35 @@ body.ai-open #toTop,body.ai-open #aiFab{opacity:0;pointer-events:none;transition
   যেমন ভিসার চিঠি চাইতে গেলে <b>আগে ডাক্তারের অ্যাপয়েন্টমেন্ট</b> লাগে, আর IVAC-এ স্লট নিতে গেলে
   ভিসা-ফর্মের PDF <b>৩০ দিনের বেশি পুরনো হলে চলবে না</b>। নিচে ঠিক সেই ক্রমেই সাজানো।</p>
 
+  <div class="flowstrip">
+    <div class="fs-row">
+      <div class="fs-item"><span class="fs-n">১</span><b>কাগজ</b><em>এক PDF-এ</em></div>
+      <div class="fs-item"><span class="fs-n">২</span><b>ইমেইল</b><em>৩–৫ সেন্টারে</em></div>
+      <div class="fs-item"><span class="fs-n">৩</span><b>সেন্টার বাছাই</b><em>উত্তর দেখে</em></div>
+    </div>
+    <div class="fs-row">
+      <div class="fs-item hot"><span class="fs-n">৪</span><b>ডাক্তারের তারিখ</b><em>৮–১০ সপ্তাহ পরে · ₹৯৯০</em></div>
+      <div class="fs-item hot"><span class="fs-n">৫</span><b>ভিসার চিঠি</b><em>স্লিপ লাগে</em></div>
+    </div>
+    <div class="fs-row">
+      <div class="fs-item"><span class="fs-n">৬</span><b>ভিসার ফর্ম</b><em>PDF = ওয়েব ফাইল</em></div>
+      <div class="fs-item"><span class="fs-n">৭</span><b>IVAC স্লট + টাকা</b><em>১০ মিনিটে · ৳১,৫০০</em></div>
+      <div class="fs-item"><span class="fs-n">৮</span><b>জমা</b><em>তিনজন একসাথে</em></div>
+      <div class="fs-item"><span class="fs-n">৯</span><b>ভিসা</b><em>পাসপোর্ট ফেরত</em></div>
+    </div>
+    <div class="fs-row">
+      <div class="fs-item"><span class="fs-n">১০</span><b>টিকিট</b><em>এখন কাটুন</em></div>
+      <div class="fs-item"><span class="fs-n">১০<sup>ক</sup></span><b>ব্যাংকে টাকা</b><em>যাত্রার ১৪ দিনে</em></div>
+      <div class="fs-item"><span class="fs-n">১১</span><b>ভারতে</b><em>IRO + থানা ২৪ঘ</em></div>
+    </div>
+  </div>
+  <p class="small muted" style="margin:.2rem 0 1rem"><b>লাল দুটো ধাপই আসল</b> — ৪ ছাড়া ৫ হয় না,
+  ৫ ছাড়া ভিসা হয় না। বাকিটা সোজা পথ।</p>
+
+
   <div class="callout gold">
     <b>যে প্রশ্নগুলো সবাই করে — সোজা উত্তর</b>
-    <div class="tbl compact scrollable" style="margin:.6rem 0 .3rem">
+    <div class="tbl compact qa" style="margin:.6rem 0 .3rem">
       <table>
         <tbody>
           <tr><td><b>অফার লেটার কীভাবে পাব?</b></td>
@@ -2757,6 +2813,7 @@ body.ai-open #toTop,body.ai-open #aiFab{opacity:0;pointer-events:none;transition
           <tr><td><b>অ্যাপয়েন্টমেন্ট কীভাবে নেব?</b></td>
             <td><span class="mono">appointment.ivacbd.com</span>-এ, ওয়েব ফাইল আপলোড করে —
               <a href="#steps" data-scroll="s7">ধাপ ৭</a></td></tr>
+          <tr><td><b>দুজনেই M1 হতে পারে?</b></td><td><b>শুধু যদি দুজনেরই আলাদা অ্যাপয়েন্টমেন্ট থাকে।</b> না হলে স্বামী M2 — <b>তাতে মেয়াদ ও এন্ট্রি একই</b> — <a href="#steps" data-scroll="s4">ধাপ ৪</a></td></tr>
           <tr><td><b>কত দিন পরের তারিখ নেব?</b></td><td><b>৮–১০ সপ্তাহ</b> পরে — ভিসার সময় ধরে। দেরি হলে <b>একবার পেছানো যায়</b> — <a href="#steps" data-scroll="s4">ধাপ ৪</a></td></tr>
           <tr><td><b>অ্যাপয়েন্টমেন্টের টাকা কীভাবে দেব?</b></td><td><b>আন্তর্জাতিক ক্রেডিট কার্ডে</b>, ₹৯৯০ (~৳১,৪০০) — <a href="#steps" data-scroll="s4">ধাপ ৪</a></td></tr>
           <tr><td><b>ভারতে নেওয়ার টাকা কোন ব্যাংকে?</b></td><td>যেকোনো <b>AD শাখা</b>। চাইবেন <b>Appendix-3</b> ফর্ম — <a href="#money" data-scroll="whichbank">কোন ব্যাংক, কী বলবেন</a></td></tr>
@@ -3036,6 +3093,73 @@ body.ai-open #toTop,body.ai-open #aiFab{opacity:0;pointer-events:none;transition
       তাদের FAQ-তে সমাধান দেওয়া আছে: <b>IRO রুম ৯০০B</b> বা <b>Silver Gate রুম ৬০০</b>-এর স্টাফের সাথে
       কথা বলুন — <i>“who will help you get an early appointment date”</i>।
       ভিসা বাড়াতে হলে <b>চিকিৎসক</b>-এর কাছে, আর <b>C-Form</b>-এর জন্য IRO ৯০০B।
+    </div>
+
+
+    <h4 style="margin-top:1.2rem">অ্যাপয়েন্টমেন্ট শুধু একজনের নেওয়া, কিন্তু চিঠিতে দুজনকেই রোগী চেয়েছেন?</h4>
+
+    <div class="callout bad">
+      <b>⚠ এখানে একটা ফাঁক তৈরি হয় — আগে এটা বুঝে নিন</b>
+      <div style="margin-top:.5rem">CMC-র <b>AYUSH ফর্মে শর্ত ৩</b>: নতুন রোগীকে
+      <b>“online CMC appointment slip”</b> সংযুক্ত করতেই হবে।</div>
+      <div style="margin-top:.5rem"><b>অর্থাৎ যাঁর অ্যাপয়েন্টমেন্ট নেই, তাঁকে রোগী হিসেবে লেখার কাগজই নেই।</b>
+      স্বামীর নিজের অ্যাপয়েন্টমেন্ট না থাকলে CMC তাঁকে <b>রোগী (M1) লিখতে পারবে না</b> —
+      চিঠিতে যা-ই অনুরোধ করা হোক। বড়জোর <b>অ্যাটেনডেন্ট (M2)</b> লিখবে।</div>
+    </div>
+
+    <div class="callout good">
+      <b>✔ কিন্তু ভালো খবর: স্বামীর M2 হওয়াতে আসলে ক্ষতি নেই</b>
+      <div class="tbl compact scrollable" style="margin:.55rem 0 .3rem">
+        <table>
+          <thead><tr><th>বিষয়</th><th>M1 (রোগী)</th><th>M2 (অ্যাটেনডেন্ট)</th></tr></thead>
+          <tbody>
+            <tr><td>মেয়াদ</td><td>১ বছর পর্যন্ত</td><td class="hl"><b>একই</b></td></tr>
+            <tr><td>এন্ট্রি</td><td>৩টি</td><td class="hl"><b>একই</b></td></tr>
+            <tr><td>মেয়াদ বাড়ানো</td><td>আরও ১ বছর</td><td class="hl"><b>একই</b></td></tr>
+            <tr><td>স্বাধীনতা</td><td>নিজে দাঁড়িয়ে থাকে</td>
+              <td>রোগীর ভিসার সাথে বাঁধা — রোগীরটা না হলে এটিও হয় না</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <b>পার্থক্য কার্যত একটাই</b> — M2 রোগীর ভিসার সাথে বাঁধা। স্বামী-স্ত্রী একসাথেই যাচ্ছেন, তাই
+      <b>এতে বাস্তব কোনো অসুবিধা নেই</b>। <b>M1-এর জন্য জোর করার দরকার নেই।</b>
+    </div>
+
+    <div class="callout warn">
+      <b>তবু দুজনেই M1 চাইলে — একটাই পথ</b>
+      <div style="margin-top:.5rem"><b>স্বামীর নিজের আলাদা অ্যাপয়েন্টমেন্ট নিতে হবে</b>
+      (clin.cmcvellore.ac.in-এ নিজের Registration, নিজের হাসপাতাল নম্বর, <b>₹৯৯০</b>)।
+      তখন তাঁরও একটা appointment slip থাকবে।</div>
+      <div style="margin-top:.5rem">এটা <b>এমনিতেও দরকারি</b> — সিমেন অ্যানালাইসিস ও পুরুষ-ফ্যাক্টর
+      পরীক্ষার জন্য তাঁকে রোগী হিসেবে নথিভুক্ত হতেই হবে। <b>অর্থাৎ টাকাটা নষ্ট যাচ্ছে না।</b></div>
+      <div style="margin-top:.55rem"><b>তারপর CMC-কে লিখুন — হুবহু এই কথাটা:</b></div>
+      <div class="addr-lite" style="margin-top:.35rem;font-size:.92rem">
+        “Both my wife and I are registered patients with our own CMC hospital numbers and our own
+        appointment slips (attached). We are undergoing ART treatment together as a couple.
+        Please advise whether you can issue the invitation letter naming <b>both of us as patients</b>,
+        or whether we should submit <b>two separate AYUSH INFO FORMS</b> — one for each patient.
+        If only one patient can be named, we will apply for my wife as patient and myself as attendant.”
+      </div>
+      <div style="margin-top:.55rem" class="small muted"><b>যা যাচাই করা যায়নি:</b> CMC দুজন রোগীর জন্য
+      দুটো আলাদা চিঠি দেয় কি না। তাদের ফর্মে লেখা <i>“One invitation letter is enough for one family
+      (one patient and two/three attendants)”</i> — <b>“enough” মানে “একটাই দেওয়া হবে” নয়</b>,
+      কিন্তু দুটো দেওয়ার কথাও কোথাও লেখা নেই। <b>তাই উপরের প্রশ্নটা করে জেনে নিন</b> —
+      আর <b>শেষ বাক্যটা রাখুন</b>, তাতে না হলেও কাজ আটকাবে না।</div>
+    </div>
+
+    <div class="callout gold">
+      <b>এখন আপনার যা করণীয় — অ্যাপয়েন্টমেন্ট ইতিমধ্যে নেওয়া থাকলে</b>
+      <ol style="margin:.5rem 0 0">
+        <li><b>স্ত্রীর অ্যাপয়েন্টমেন্ট স্লিপটা সংরক্ষণ করুন</b> — AYUSH ফর্মের সাথে এটাই যাবে।</li>
+        <li><b>ঠিক করুন স্বামীর আলাদা অ্যাপয়েন্টমেন্ট নেবেন কি না।</b>
+          <b>নিলে একই দিনে নিন</b> — OPD শুধু মঙ্গল ও শুক্রবার দুপুরে।</li>
+        <li><b>AYUSH ফর্ম পাঠানোর সময়</b> উপরের প্রশ্নটা মেইলের বডিতে লিখে দিন।</li>
+        <li><b>চিঠি হাতে পেয়ে দেখুন কার নামের পাশে কী লেখা</b> — তারপর
+          <b>ঠিক সেই অনুযায়ী</b> M1/M2 বেছে ভিসার ফর্ম ভরবেন।
+          <b>চিঠি আর ফর্মের ক্যাটাগরি না মিললে IVAC ফেরত দেয়।</b></li>
+      </ol>
+      <div style="margin-top:.5rem"><b>মনে রাখবেন:</b> ভিসার ফর্ম ভরার কাজটা <b>চিঠির পরে</b>।
+      তাই এখনই M1 না M2 ঠিক করার দরকার নেই — <b>চিঠি বলে দেবে</b>।</div>
     </div>
 
 
