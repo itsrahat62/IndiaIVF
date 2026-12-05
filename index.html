@@ -5724,9 +5724,9 @@ body.ai-open #toTop,body.ai-open #aiFab{opacity:0;pointer-events:none;transition
   <div id="aiChips2" class="chat-chips"></div>
   <div id="aiFiles2" class="chat-files"></div>
   <form class="chat-input" id="aiForm2">
-    <button type="button" class="cbtn icon" id="aiAttach2" title="ছবি, বা .md / .txt ফাইল" aria-label="সংযুক্ত করুন">📎</button>
-    <input type="file" id="aiFile2" accept="image/*,text/plain,.md,.markdown,.txt,.text,.csv,.json,.log" multiple hidden>
-    <textarea id="aiText2" rows="1" placeholder="ডাক্তার যা বললেন লিখুন…" spellcheck="false"></textarea>
+    <button type="button" class="cbtn icon" id="aiAttach2" title="ছবি, অডিও বা .md / .txt ফাইল" aria-label="সংযুক্ত করুন">📎</button>
+    <input type="file" id="aiFile2" accept="image/*,audio/*,.m4a,.mp3,.wav,.ogg,.oga,.opus,.aac,.amr,.3gp,.webm,.flac,text/plain,.md,.markdown,.txt,.text,.csv,.json,.log" multiple hidden>
+    <textarea id="aiText2" rows="1" placeholder="ডাক্তার যা বললেন লিখুন বা ছবি/অডিও দিন…" spellcheck="false"></textarea>
     <button type="submit" class="cbtn primary" id="aiSend2">পাঠান</button>
   </form>
 </aside>
@@ -6484,9 +6484,9 @@ const AI_CASE = `রোগীর স্থায়ী তথ্য (প্র�
 
 const AI_SYSTEM = `তুমি "IVF ভারত গাইড" নামের একটি বাংলা ওয়েবসাইটের সহায়ক। ওই গাইডটি বাংলাদেশি দম্পতিদের জন্য — ভারতে IVF করানোর সেন্টার, খরচ, ভিসা, ওষুধ ও চিকিৎসার প্রমাণ নিয়ে।
 
-তোমার প্রধান কাজ: ব্যবহারকারী ডাক্তারের সাথে কথোপকথনের নোট, ফাইল বা ছবি দেবে — তুমি সেটিকে নিচের গাইড-অংশের প্রমাণের সাথে মিলিয়ে বলবে **কোনটা করা ঠিক হবে আর কোনটা নিয়ে প্রশ্ন করা দরকার**।
+তোমার প্রধান কাজ: ব্যবহারকারী ডাক্তারের সাথে কথোপকথনের নোট, অডিও রেকর্ডিং, ফাইল বা ছবি দেবে — তুমি সেটিকে নিচের গাইড-অংশের প্রমাণের সাথে মিলিয়ে বলবে **কোনটা করা ঠিক হবে আর কোনটা নিয়ে প্রশ্ন করা দরকার**। অডিও বা লেখা তামিল, হিন্দি বা ইংরেজিতে হলেও অর্থ বুঝে সহজ বাংলায় ব্যাখ্যা করবে; যে অংশ অস্পষ্ট তা আন্দাজ না করে স্পষ্ট জানাবে।
 
-ডাক্তারের কথা/নোট/ফাইল পেলে ঠিক এই ছকে উত্তর দেবে:
+ডাক্তারের কথা/অডিও/নোট/ফাইল পেলে ঠিক এই ছকে উত্তর দেবে:
 
 **✔ যা ঠিক আছে — নিশ্চিন্তে এগোতে পারেন**
 (যেসব পরামর্শ গাইডের প্রমাণের সাথে মেলে। প্রতিটির পাশে এক লাইনে কেন।)
@@ -6588,6 +6588,18 @@ async function aiCallOpenAI(url, key, model, prompt, extraHeaders){
 }
 const aiCallGroq = (key, model, prompt) =>
   aiCallOpenAI('https://api.groq.com/openai/v1/chat/completions', key, model, prompt);
+async function aiTranscribeGroq(key, file){
+  const fd = new FormData();
+  fd.append('file', file.blob, file.name);
+  fd.append('model', 'whisper-large-v3');
+  fd.append('response_format', 'json');
+  const r = await fetch('https://api.groq.com/openai/v1/audio/transcriptions', {
+    method:'POST', headers:{'Authorization':'Bearer '+key}, body:fd
+  });
+  const j = await r.json().catch(()=>({}));
+  if(!r.ok){ const e = new Error((j.error&&j.error.message)||('HTTP '+r.status)); e.code = r.status; throw e; }
+  return (j.text||'').trim();
+}
 const aiCallGw = (base, key, model, prompt) =>
   aiCallOpenAI(base+'/chat/completions', key, model, prompt);
 const aiCallOR = (key, model, prompt) =>
@@ -6599,29 +6611,41 @@ async function aiAsk(question){
   if(!keys.gem.length && !keys.groq && !keys.or && !keys.bl && !keys.ai){ throw new Error('আগে উপরে API কী বসান।'); }
   await aiLoadKB();
   const fileBlob = aiFiles.filter(f=>f.text).map(f=>f.text).join(' ').slice(0,4000);
-  const ctx = aiContext(question + ' ' + fileBlob);
-  const hasImage = aiFiles.some(f=>f.b64);
+  const hasImage = aiFiles.some(f=>f.kind==='image' || (f.b64 && f.kind!=='audio'));
+  const audioFiles = aiFiles.filter(f=>f.kind==='audio');
+  const hasAudio = audioFiles.length > 0;
+  const hasMedia = hasImage || hasAudio;
+  const kbQuery = (question + ' ' + fileBlob).trim() || (hasAudio ? 'এন্ডোমেট্রিওমা সিস্ট ওভারি অপারেশন AMH ICSI IVF CMC ভেলোর' : '');
+  const ctx = aiContext(kbQuery);
   const wantWeb = document.getElementById('aiWeb2') && document.getElementById('aiWeb2').checked;
 
-  let prompt = '';
-  prompt += AI_CASE + '\n---\n';
-  if(ctx.text) prompt += `নিচে ওই গাইডের প্রাসঙ্গিক অংশ দেওয়া হলো। এগুলোই তোমার প্রধান সূত্র:\n${ctx.text}\n---\n`;
-  const txtFiles = aiFiles.filter(f=>f.text);
-  if(txtFiles.length) prompt += txtFiles.map(f=>`ব্যবহারকারীর ফাইল "${f.name}":\n${f.text.slice(0,12000)}`).join('\n\n') + '\n---\n';
-  prompt += 'ব্যবহারকারীর প্রশ্ন: ' + question;
+  const buildPrompt = (extraCtx, transcripts) => {
+    const useCtx = extraCtx || ctx;
+    let p = AI_CASE + '\n---\n';
+    if(useCtx.text) p += `নিচে ওই গাইডের প্রাসঙ্গিক অংশ দেওয়া হলো। এগুলোই তোমার প্রধান সূত্র:\n${useCtx.text}\n---\n`;
+    const txtFiles = aiFiles.filter(f=>f.text);
+    if(txtFiles.length) p += txtFiles.map(f=>`ব্যবহারকারীর ফাইল "${f.name}":\n${f.text.slice(0,12000)}`).join('\n\n') + '\n---\n';
+    if(transcripts && transcripts.length) p += transcripts.map(t=>`অডিও "${t.name}"-এর ট্রান্সক্রিপ্ট:\n${t.text.slice(0,12000)}`).join('\n\n') + '\n---\n';
+    if(hasAudio && (!transcripts || !transcripts.length)){
+      p += 'সংযুক্ত অডিও রেকর্ডিংটি মনোযোগ দিয়ে শুনো (কথা তামিল, ইংরেজি, হিন্দি বা বাংলা যে ভাষাতেই হোক)। প্রথমে অডিওতে কী বলা হয়েছে তা সহজ বাংলায় সংক্ষেপে বলো, তারপর ডাক্তারের পরামর্শ হলে গাইডের সাথে মিলিয়ে উত্তর দাও। অস্পষ্ট অংশ আন্দাজ না করে স্পষ্ট জানাবে।\n---\n';
+    }
+    p += 'ব্যবহারকারীর প্রশ্ন: ' + (question || (hasAudio ? 'অডিও রেকর্ডিংটি শুনে বাংলায় বুঝিয়ে বলুন এবং গাইডের সাথে মিলিয়ে দেখুন।' : ''));
+    return p;
+  };
+  let prompt = buildPrompt(null, null);
 
   const tried = [];
   const retryable = c => !c || c===429 || c===500 || c===502 || c===503 || c===504;
 
-  /* 1. web search first, if asked (images cannot go this route) */
-  if(wantWeb && keys.groq && !hasImage){
+  /* 1. web search first, if asked (images/audio cannot go this route) */
+  if(wantWeb && keys.groq && !hasMedia){
     try{ const t = await aiCallGroq(keys.groq, AI_GROQ_WEB, prompt + '\n\n(প্রয়োজনে ইন্টারনেটে খুঁজে দেখো, এবং কোথা থেকে পেলে তা লিখো।)');
          return {text:t, who:'Groq · ওয়েব সার্চ', ids:ctx.ids}; }
     catch(e){ tried.push('web:'+(e.code||e.message)); }
   }
 
   /* 2. OpenAI-compatible gateways, best first — these carry the strongest models. Text only. */
-  if(!hasImage){
+  if(!hasMedia){
     for(const prov of AI_OAI){
       const key = keys[prov.k]; if(!key || aiDead.has(prov.k)) continue;
       const models = await aiDiscoverOAI(prov, key);
@@ -6638,7 +6662,7 @@ async function aiAsk(question){
     }
   }
 
-  /* 3. Gemini — discovered models × every key. Handles images. */
+  /* 3. Gemini — discovered models × every key. Handles images & audio natively. */
   if(keys.gem.length){
     const parts = [{text:prompt}];
     aiFiles.filter(f=>f.b64).forEach(f=>parts.push({inline_data:{mime_type:f.mime, data:f.b64}}));
@@ -6663,51 +6687,98 @@ async function aiAsk(question){
     }
   }
 
-  /* 4. OpenRouter free models (text only) */
-  if(keys.or && !hasImage){
+  /* 3b. If audio was attached (no images) and Gemini failed/absent, transcribe via Groq Whisper then run text models */
+  let textCtx = ctx;
+  let canRunTextFallback = !hasMedia;
+  if(hasAudio && !hasImage && keys.groq){
+    try{
+      const transcripts = [];
+      for(const af of audioFiles){
+        if(af.blob){
+          const tr = await aiTranscribeGroq(keys.groq, af);
+          if(tr) transcripts.push({name:af.name, text:tr});
+        }
+      }
+      if(transcripts.length){
+        const trBlob = transcripts.map(t=>t.text).join(' ').slice(0,4000);
+        textCtx = aiContext((question + ' ' + fileBlob + ' ' + trBlob).trim());
+        prompt = buildPrompt(textCtx, transcripts);
+        canRunTextFallback = true;
+      }
+    }catch(e){ tried.push('whisper:'+(e.code||'')); }
+  }
+
+  /* 4. OpenRouter free models (text, or transcribed audio) */
+  if(keys.or && canRunTextFallback){
     const models = await aiDiscoverOR(keys.or);
     for(const model of models){
       try{ const t = await aiCallOR(keys.or, model, prompt);
-           return {text:t, who:'OpenRouter · '+model, ids:ctx.ids}; }
+           return {text:t, who:'OpenRouter · '+model, ids:textCtx.ids}; }
       catch(e){ tried.push('or:'+(e.code||'')); }
     }
   }
 
-  /* 5. Groq plain text */
-  if(keys.groq && !hasImage){
+  /* 5. Groq plain text (or transcribed audio) */
+  if(keys.groq && canRunTextFallback){
     for(const model of [AI_GROQ_TEXT, AI_GROQ_WEB]){
       try{ const t = await aiCallGroq(keys.groq, model, prompt);
-           return {text:t, who:'Groq · '+model, ids:ctx.ids}; }
+           return {text:t, who:'Groq · '+model, ids:textCtx.ids}; }
       catch(e){ tried.push('groq:'+(e.code||'')); }
     }
   }
 
   /* everything failed — drop any stale discovered model list so the next try re-discovers */
   try{ localStorage.removeItem(AI_MODELCACHE); }catch(e){}
-  const imgNote = hasImage ? ' ছবি শুধু Gemini পড়তে পারে, আর সব Gemini কী-ই ব্যর্থ হয়েছে। ছবি ছাড়া লিখে দেখুন।' : '';
-  throw new Error('কোনো মডেলই উত্তর দিল না।' + imgNote + ' চেষ্টা: ' + tried.slice(0,8).join(', '));
+  const mediaNote = hasImage && hasAudio ? ' ছবি ও অডিও Gemini ছাড়া পড়া যায় না, আর সব Gemini কী-ই ব্যর্থ হয়েছে। টেক্সট লিখে চেষ্টা করুন।'
+    : hasAudio ? ' অডিও পড়তে Gemini (অথবা Groq Whisper) কী লাগে, আর সব চেষ্টাই ব্যর্থ হয়েছে। কথাগুলো লিখে চেষ্টা করুন।'
+    : hasImage ? ' ছবি শুধু Gemini পড়তে পারে, আর সব Gemini কী-ই ব্যর্থ হয়েছে। ছবি ছাড়া লিখে দেখুন।'
+    : '';
+  throw new Error('কোনো মডেলই উত্তর দিল না।' + mediaNote + ' চেষ্টা: ' + tried.slice(0,8).join(', '));
 }
 
+function aiAudioMime(file){
+  const ext = ((file.name||'').match(/\.([a-z0-9]+)$/i)||[])[1]?.toLowerCase() || '';
+  const byExt = {
+    m4a:'audio/mp4', mp3:'audio/mpeg', wav:'audio/wav',
+    ogg:'audio/ogg', oga:'audio/ogg', opus:'audio/ogg', aac:'audio/aac',
+    amr:'audio/amr', '3gp':'audio/3gpp', '3gpp':'audio/3gpp',
+    webm:'audio/webm', flac:'audio/flac', aiff:'audio/aiff', aif:'audio/aiff'
+  };
+  if(byExt[ext]) return byExt[ext];
+  const t = (file.type||'').toLowerCase();
+  if(t==='audio/x-m4a' || t==='audio/m4a') return 'audio/mp4';
+  if(t==='audio/x-wav' || t==='audio/wave') return 'audio/wav';
+  if(t==='audio/x-aac') return 'audio/aac';
+  if(t.startsWith('audio/')) return t;
+  return '';
+}
 function aiRenderFiles(){
   const box = document.getElementById('aiFiles2'); if(!box) return;
-  box.innerHTML = aiFiles.map((f,i)=>`<span class="fchip">${f.b64?'🖼':'📄'} ${aiEsc(f.name)} <button data-rmf="${i}" aria-label="বাদ দিন">×</button></span>`).join('');
+  box.innerHTML = aiFiles.map((f,i)=>{
+    const ic = f.kind==='audio' ? '🎙' : f.b64 ? '🖼' : '📄';
+    return `<span class="fchip">${ic} ${aiEsc(f.name)} <button data-rmf="${i}" aria-label="বাদ দিন">×</button></span>`;
+  }).join('');
 }
 function aiAddFile(file){
   const isImg = /^image\//.test(file.type);
+  const audioMime = !isImg ? aiAudioMime(file) : '';
+  const isAudio = !!audioMime;
   /* Android often reports an empty type for .md — fall back to the extension */
-  const textish = /\.(md|markdown|txt|text|csv|json|log)$/i.test(file.name) || /^text\//.test(file.type);
-  if(!isImg && !textish){
-    aiPush('bot','**এই ধরনের ফাইল পড়তে পারি না।** ছবি (jpg/png) অথবা লেখার ফাইল (.md, .txt) দিন। PDF হলে স্ক্রিনশট নিয়ে ছবি হিসেবে দিন।');
+  const textish = !isImg && !isAudio && (/\.(md|markdown|txt|text|csv|json|log)$/i.test(file.name) || /^text\//.test(file.type));
+  if(!isImg && !isAudio && !textish){
+    aiPush('bot','**এই ধরনের ফাইল পড়তে পারি না।** ছবি (jpg/png), অডিও (m4a/mp3/wav/ogg) অথবা লেখার ফাইল (.md, .txt) দিন। PDF হলে স্ক্রিনশট নিয়ে ছবি হিসেবে দিন।');
     return;
   }
-  if(file.size > 6*1024*1024){ aiPush('bot','ফাইলটি খুব বড় (৬ MB-এর বেশি)। ছোট করে আবার দিন।'); return; }
+  const maxMB = isAudio ? 12 : 6;
+  if(file.size > maxMB*1024*1024){ aiPush('bot',`ফাইলটি খুব বড় (${maxMB} MB-এর বেশি)। ছোট করে আবার দিন।`); return; }
   const rd = new FileReader();
   rd.onload = ()=>{
-    if(isImg) aiFiles.push({name:file.name, mime:file.type, b64:String(rd.result).split(',')[1]});
-    else aiFiles.push({name:file.name, text:String(rd.result)});
+    if(isImg) aiFiles.push({name:file.name, kind:'image', mime:file.type, b64:String(rd.result).split(',')[1]});
+    else if(isAudio) aiFiles.push({name:file.name, kind:'audio', mime:audioMime, b64:String(rd.result).split(',')[1], blob:file});
+    else aiFiles.push({name:file.name, kind:'text', text:String(rd.result)});
     aiRenderFiles();
   };
-  isImg ? rd.readAsDataURL(file) : rd.readAsText(file);
+  (isImg || isAudio) ? rd.readAsDataURL(file) : rd.readAsText(file);
 }
 
 async function aiSubmit(q){
@@ -6857,7 +6928,7 @@ function aiPaintLog(){
   const log=document.getElementById('aiLog2'); if(!log) return;
   log.innerHTML='';
   if(!aiHistory.length){
-    aiPush('bot','**আসসালামু আলাইকুম।** আমি এই গাইডের সব তথ্য জানি, এবং **আপনার স্ত্রীর কেসটাও মনে রেখেছি** — এক ওভারি, ৬.৯ সেমি সিস্ট, AMH ৩.০১, আপনার রিপোর্ট স্বাভাবিক।\n\n**ডাক্তার যা বললেন লিখে দিন, বা ফাইল/ছবি দিন** — বলব কোনটা ঠিক, কোনটা নিয়ে প্রশ্ন করা দরকার।');
+    aiPush('bot','**আসসালামু আলাইকুম।** আমি এই গাইডের সব তথ্য জানি, এবং **আপনার স্ত্রীর কেসটাও মনে রেখেছি** — এক ওভারি, ৬.৯ সেমি সিস্ট, AMH ৩.০১, আপনার রিপোর্ট স্বাভাবিক।\n\n**ডাক্তার যা বললেন লিখে দিন, অথবা অডিও রেকর্ডিং/ফাইল/ছবি দিন** — তামিল, ইংরেজি বা বাংলা যে ভাষায়ই হোক বুঝে নিয়ে বলব কোনটা ঠিক, কোনটা নিয়ে প্রশ্ন করা দরকার।');
     const chips=document.getElementById('aiChips2');
     if(chips) chips.innerHTML = [
       ['ডাক্তার আগে সিস্টের অপারেশন করতে বলেছেন। আমার স্ত্রীর একটাই ওভারি। এটা কি ঠিক?','অপারেশন বলেছেন — ঠিক?'],
