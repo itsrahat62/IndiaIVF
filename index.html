@@ -725,6 +725,108 @@ body.ai-open #toTop,body.ai-open #aiFab{opacity:0;pointer-events:none;transition
   .flowstrip .fs-item{flex:1 1 100%;min-width:0}
 }
 
+/* ================= DESIGN & USABILITY POLISH ================= */
+:root{
+  --hdr:linear-gradient(100deg,#0A584E 0%,#12467E 58%,#2B3B8E 100%);
+  --hero:linear-gradient(125deg,#09544A 0%,#12437A 48%,#253682 82%,#1B5A6B 100%);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --hdr:linear-gradient(100deg,#073D36 0%,#0E2E57 58%,#1D2863 100%);
+    --hero:linear-gradient(125deg,#073B34 0%,#0D2B52 48%,#1A255C 82%,#13424E 100%);
+  }
+}
+:root[data-theme="dark"]{
+  --hdr:linear-gradient(100deg,#073D36 0%,#0E2E57 58%,#1D2863 100%);
+  --hero:linear-gradient(125deg,#073B34 0%,#0D2B52 48%,#1A255C 82%,#13424E 100%);
+}
+.hero-bg .b2{background:radial-gradient(circle,#7DD3FC,transparent 65%);opacity:.55}
+.hero-bg .b3{background:radial-gradient(circle,#FCD34D,transparent 65%);opacity:.48}
+.hero{box-shadow:0 24px 54px -28px rgba(10,88,78,.55)}
+
+/* topbar search + theme toggle */
+.top-btn{display:inline-flex;align-items:center;gap:.35rem;height:36px;padding:0 .65rem;border-radius:10px;
+  border:1px solid var(--glass-b);background:var(--glass);color:#fff;font:inherit;font-size:.83rem;font-weight:600;
+  cursor:pointer;transition:background .15s,transform .15s;white-space:nowrap}
+.top-btn:hover{background:rgba(255,255,255,.24)}
+.top-btn svg{width:16px;height:16px;flex:0 0 auto}
+@media (max-width:760px){
+  .site-header .topbar{gap:.45rem;padding:.45rem 12px}
+  .topbar-right{gap:.38rem}
+  #searchBtn{display:none}
+  .top-btn{padding:0 .5rem;height:34px}
+  .menu-btn{width:36px;height:34px}
+  .brand .t{font-size:.96rem}
+  .rate span:first-child{display:inline;font-size:.74rem}
+  .rate input{width:3.25rem;font-size:.86rem;padding:.16rem .28rem}
+}
+
+/* sidebar quick filter */
+.sn-search{position:sticky;top:0;z-index:2;background:var(--surface);padding:.7rem .85rem .45rem;border-bottom:1px solid var(--line)}
+.sn-search input{width:100%;padding:.46rem .7rem .46rem 2rem;border:1px solid var(--line);border-radius:10px;
+  background:var(--ground);color:var(--ink);font:inherit;font-size:.86rem;outline:none;transition:border-color .15s,box-shadow .15s}
+.sn-search input:focus{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 16%,transparent)}
+.sn-search{position:sticky}
+.sn-search::before{content:"⌕";position:absolute;left:1.35rem;top:50%;transform:translateY(-38%);color:var(--muted);font-size:1rem;pointer-events:none}
+.sn-empty{display:none;padding:.7rem .6rem;font-size:.83rem;color:var(--muted);text-align:center}
+.sn-empty button{margin-top:.4rem}
+
+/* site-wide quick search modal */
+#searchModal{position:fixed;inset:0;z-index:110;display:none;align-items:flex-start;justify-content:center;
+  padding:clamp(12px,6vh,64px) 12px 16px;background:rgba(8,18,16,.55);backdrop-filter:blur(4px)}
+#searchModal.open{display:flex}
+.sr-box{width:min(640px,100%);max-height:min(78vh,640px);display:flex;flex-direction:column;background:var(--surface);
+  border:1px solid var(--line);border-radius:16px;box-shadow:0 28px 60px -18px rgba(0,0,0,.45);overflow:hidden}
+.sr-head{display:flex;align-items:center;gap:.5rem;padding:.75rem .9rem;border-bottom:1px solid var(--line);background:var(--surface2)}
+.sr-head input{flex:1;min-width:0;border:0;background:transparent;color:var(--ink);font:inherit;font-size:1rem;outline:none}
+.sr-body{overflow-y:auto;padding:.7rem .9rem .95rem;display:flex;flex-direction:column;gap:.45rem}
+.sr-hints{display:flex;flex-wrap:wrap;gap:.4rem;padding:.2rem 0 .4rem}
+.sr-item{display:block;text-align:left;width:100%;padding:.65rem .8rem;border:1px solid var(--line);border-radius:11px;
+  background:var(--surface);color:var(--ink);text-decoration:none;cursor:pointer;transition:border-color .15s,background .15s}
+.sr-item:hover{border-color:var(--accent);background:color-mix(in srgb,var(--accent-soft) 50%,var(--surface))}
+.sr-item b{display:block;font-size:.95rem;color:var(--accent-ink)}
+.sr-item small{display:block;font-size:.82rem;color:var(--muted);margin-top:.15rem;line-height:1.45}
+.sr-item mark{background:var(--accent2-soft);color:var(--ink);padding:0 .18rem;border-radius:3px}
+
+/* Ask AI mobile & audio polish */
+.chat-input textarea{min-height:42px;line-height:1.45;outline:none;transition:border-color .15s,box-shadow .15s}
+.chat-input textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 18%,transparent)}
+#aiRec2.rec{background:var(--bad)!important;color:#fff!important;border-color:var(--bad)!important;animation:pulse 1.5s infinite}
+.rec-bar{display:flex;align-items:center;justify-content:space-between;gap:.5rem;padding:.45rem .85rem;background:var(--bad-soft);
+  border-top:1px solid color-mix(in srgb,var(--bad) 35%,transparent);font-size:.84rem;color:var(--bad);font-weight:700}
+.rec-bar[hidden]{display:none}
+.rec-dot{display:inline-block;width:.55rem;height:.55rem;border-radius:50%;background:var(--bad);margin-right:.35rem;vertical-align:middle}
+.fchip.audio{flex-wrap:wrap;border-radius:12px;padding:.35rem .55rem;max-width:100%}
+.fchip.audio audio{height:28px;max-width:210px;flex:1 1 160px}
+.fchip small{color:var(--muted);font-size:.72rem}
+@media (max-width:760px){
+  #aiDock .chat-chips{flex-wrap:nowrap;overflow-x:auto;padding:.55rem .7rem .2rem;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  #aiDock .chat-chips::-webkit-scrollbar{display:none}
+  #aiDock .chat-chips .chip{flex:0 0 auto;font-size:.82rem;padding:.34rem .7rem}
+  #aiDock .chat-input{gap:.35rem;padding:.55rem .6rem .65rem}
+  #aiDock .chat-input textarea{font-size:.9rem;padding:.48rem .58rem}
+}
+
+/* Mobile sticky bottom quick-bar */
+.mnav{display:none}
+@media (max-width:760px){
+  body{padding-bottom:calc(4.3rem + env(safe-area-inset-bottom,0px))}
+  #aiFab{display:none!important}
+  #toTop{bottom:4.9rem;right:.75rem}
+  .mnav{position:fixed;left:0;right:0;bottom:0;z-index:68;display:grid;grid-template-columns:repeat(5,1fr);
+    gap:.2rem;padding:.35rem .4rem calc(.35rem + env(safe-area-inset-bottom,0px));
+    background:color-mix(in srgb,var(--surface) 94%,transparent);backdrop-filter:blur(10px);
+    border-top:1px solid var(--line);box-shadow:0 -8px 24px -14px rgba(0,0,0,.25)}
+  .mnav button,.mnav a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.12rem;
+    padding:.34rem .2rem;border:0;border-radius:10px;background:transparent;color:var(--muted);text-decoration:none;
+    font:inherit;font-size:.7rem;font-weight:600;line-height:1.15;cursor:pointer}
+  .mnav i{font-style:normal;font-size:1.05rem;line-height:1}
+  .mnav a.active{color:var(--accent-ink);background:var(--accent-soft);font-weight:700}
+  .mnav .mnav-ai{background:linear-gradient(135deg,var(--g1),var(--g2));color:#fff!important;box-shadow:0 4px 12px -6px var(--g2)}
+  body.ai-open .mnav{opacity:0;pointer-events:none}
+}
+@media print{.mnav,#searchModal,.top-btn,.sn-search{display:none!important}}
+
 </style>
 <script src="keys.js" defer onerror="void 0"></script>
 </head>
@@ -739,14 +841,21 @@ body.ai-open #toTop,body.ai-open #aiFab{opacity:0;pointer-events:none;transition
       <span class="brand-text"><span class="t">IVF ভারত গাইড</span><span class="s">বাংলাদেশ থেকে ভারতে IVF — পূর্ণ পরিকল্পনা</span></span>
     </a>
     <div class="topbar-right">
-      <label class="rate" title="সব ৳ হিসাব এই রেটে; আজকের রেট বসান"><span>১₹ =</span> <input id="rateInput" type="number" step="0.01" min="1" max="2" value="1.40" inputmode="decimal"> <span>৳</span></label>
+      <button type="button" class="top-btn" id="searchBtn" aria-label="গাইডে খুঁজুন" title="পুরো গাইডে খুঁজুন (Ctrl+K)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>
+        <span class="tb-lbl">খুঁজুন</span>
+      </button>
+      <button type="button" class="top-btn" id="themeBtn" aria-label="ডার্ক/লাইট মোড" title="থিম বদলান">🌙</button>
+      <label class="rate" title="সব ৳ হিসাব এই রেটে; আজকের রেট বসান"><span>₹</span> <input id="rateInput" type="number" step="0.01" min="1" max="2" value="1.40" inputmode="decimal"> <span>৳</span></label>
       <button class="menu-btn" id="menuBtn" aria-label="মেনু" aria-expanded="false"><span></span><span></span><span></span></button>
     </div>
   </div>
 </header>
 <div class="scrim" id="scrim"></div>
 <aside class="sidenav" id="sidenav" aria-label="সাইট মেনু">
+  <div class="sn-search"><input id="snFilter" type="search" placeholder="মেনু বা বিষয় খুঁজুন…" aria-label="মেনু ফিল্টার"></div>
   <div class="sn-inner">
+  <div class="sn-empty" id="snEmpty">মেনুতে মেলেনি<br><button type="button" class="cbtn tiny primary" id="snOpenFull">পুরো গাইডে খুঁজুন →</button></div>
   <div class="sn-group">
     <div class="sn-title">শুরু করুন</div>
     <a href="#verdict" data-nav="verdict"><i>◆</i><span class="sn-l">হোম · টপ ৫ সেন্টার<em>কে এগিয়ে, কেন — এক নজরে</em></span></a>
@@ -4163,7 +4272,23 @@ body.ai-open #toTop,body.ai-open #aiFab{opacity:0;pointer-events:none;transition
       </div>
     </div>
 
-    <h3 style="margin-top:1.4rem">৪. হাসপাতালের নিজস্ব গেস্টহাউস ও ছাড়ের তালিকা</h3>
+    <h3 style="margin-top:1.4rem">৪. কলকাতা ও হাওড়া ট্রানজিট (১ রাত থাকার জন্য)</h3>
+    <div class="callout warn">
+      <b>⚠ বাংলাদেশি পাসপোর্টে হোটেল বাছাইয়ের সবচেয়ে জরুরি নিয়ম (Form C):</b> হাওড়া স্টেশনের ঠিক বাইরের অনেক সস্তা লজ (Dobson Rd / Pilkhana / Mali Panchghara) অনলাইন <b>Form C</b> রেজিস্ট্রেশন করে না বলে বাংলাদেশি পাসপোর্টধারীদের ফিরিয়ে দেয়। বুক করার আগেই মেসেজে/ফোনে নিশ্চিত হয়ে নিন: <i>"Bangladeshi passport, Form C accepted?"</i>
+      <div style="margin-top:.45rem"><b>সহজ টিপস:</b> এখন <b>হাওড়া স্টেশন ↔ এসপ্ল্যানেড</b> (কলকাতা মেট্রো Green Line — নদীর নিচে দিয়ে) মাত্র <b>৪–৫ মিনিট, ভাড়া ₹10</b>। তাই হাওড়া থেকে ট্রেন থাকলেও স্টেশনের বাইরে ঝুঁকিপূর্ণ লজের বদলে <b>এসপ্ল্যানেড / মারকুইস স্ট্রিটে</b> থাকা সাধারণত অনেক নিরাপদ ও আরামদায়ক।</div>
+    </div>
+    <div class="tbl compact">
+      <table>
+        <thead><tr><th>বিকল্প ও এলাকা</th><th>সুবিধা ও দূরত্ব</th><th class="num">আনুমানিক ভাড়া / রাত</th><th>গুরুত্বপূর্ণ শর্ত</th></tr></thead>
+        <tbody>
+          <tr><td><b>IRCTC Retiring Room / Sampath Rail Yatri Niwas</b><br><small class="muted">হাওড়া স্টেশন (নিউ কমপ্লেক্স / প্ল্যাটফর্ম ২০-এর কাছে)</small></td><td>স্টেশনের ভেতরেই; ট্রেন ধরার জন্য সবচেয়ে সুবিধাজনক</td><td class="num">Non-AC ₹770–800<br>AC ₹1,070–1,450+<br><small class="muted">ডরমিটরি ~₹220</small></td><td>বৈধ পাসপোর্ট-ভিসা ও হাওড়া-গামী/আগত <b>Confirmed বা RAC ট্রেনের PNR</b> লাগবে · <a href="https://www.rr.irctc.co.in/" target="_blank" rel="noopener">rr.irctc.co.in</a></td></tr>
+          <tr><td><b>মারকুইস স্ট্রিট / নিউ মার্কেট / এসপ্ল্যানেড</b><br><small class="muted">Hotel O Marquis St · Marquis Guest House · Hotel Afsha · Mark Hotel</small></td><td>মেট্রোতে হাওড়া <b>৪–৫ মিনিট</b> (₹10); বাংলা ভাষা, হালাল/বাঙালি খাবার ও মানি এক্সচেঞ্জ হাতের কাছে</td><td class="num">বাজেট AC ₹1,200–2,200<br><small class="muted">ভালো মান ₹2,200–3,500+</small></td><td>প্রায় সবগুলোতেই নিয়মিত <b>Form C</b> করে; তবু বুকিংয়ের আগে কনফার্ম করে নিন</td></tr>
+          <tr><td><b>হাওড়া স্টেশনের পাশে (Mali Panchghara)</b><br><small class="muted">Dev Guest House · Hotel New Asian · Hotel Akash/Shivam</small></td><td>স্টেশন থেকে ৭৫০ মি – ১.১ কিমি (হাঁটা/অটো)</td><td class="num">₹1,100–2,500</td><td>সব প্রপার্টি বিদেশি অতিথি নেয় না — পেমেন্টের আগে <b>Form C</b> ফোনে নিশ্চিত হোন</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 style="margin-top:1.4rem">৫. হাসপাতালের নিজস্ব গেস্টহাউস ও ছাড়ের তালিকা</h3>
     <div class="tbl compact">
       <table>
         <thead><tr><th>হাসপাতাল</th><th>নিজস্ব থাকার ব্যবস্থা?</th><th>বিস্তারিত</th></tr></thead>
@@ -4178,7 +4303,7 @@ body.ai-open #toTop,body.ai-open #aiFab{opacity:0;pointer-events:none;transition
       </table>
     </div>
 
-    <h3 style="margin-top:1.4rem">৫. খাবার — হালাল, মাছ, এবং "নিরামিষ-only" বাড়ির ফাঁদ</h3>
+    <h3 style="margin-top:1.4rem">৬. খাবার — হালাল, মাছ, এবং "নিরামিষ-only" বাড়ির ফাঁদ</h3>
     <div class="callout bad">
       <b>⚠ বুকিংয়ের আগেই জিজ্ঞেস করুন: বাড়িটি "pure-veg" কি না।</b> মুম্বাই, পুনে, আহমেদাবাদ ও ব্যাঙ্গালোরে বহু হাউজিং সোসাইটি/বাড়িওয়ালা <b>আমিষভোজী ভাড়াটে নেয় না, বা মাছ-মাংস রান্না নিষেধ করে</b> — এটি ব্যাপকভাবে নথিভুক্ত (মুম্বাইয়ের Bandra, Khar, Nana Chowk, Juhu, Walkeshwar, Dadar, Girgaum; আহমেদাবাদের ৭৭০+ "disturbed area" পাড়া)। <b>আইনত আপনার ভাড়া করা ফ্ল্যাটের ভেতরে আপনি যা খুশি রান্না করতে পারেন</b> (বম্বে হাইকোর্টের বিচারপতির ভাষায়, সোসাইটির খাদ্যাভ্যাস চাপানোর আইনি অধিকার নেই) — কিন্তু চিকিৎসার মাঝপথে এই ঝগড়া আপনার একদমই দরকার নেই। <b>দিল্লি, হায়দ্রাবাদ, চেন্নাই ও ভেলোরে এই সমস্যা প্রায় নেই।</b>
       <div style="margin-top:.6rem"><b>ডিপোজিট দেওয়ার আগে WhatsApp-এ এই ৫টি প্রশ্ন পাঠান (স্ক্রিনশট রাখুন):</b>
@@ -5723,13 +5848,42 @@ body.ai-open #toTop,body.ai-open #aiFab{opacity:0;pointer-events:none;transition
   <div id="aiLog2" class="chat-log" aria-live="polite"></div>
   <div id="aiChips2" class="chat-chips"></div>
   <div id="aiFiles2" class="chat-files"></div>
+  <div id="aiRecBar" class="rec-bar" hidden>
+    <span><span class="rec-dot"></span>রেকর্ড হচ্ছে <span id="aiRecTime">0:00</span></span>
+    <span style="display:flex;gap:.35rem">
+      <button type="button" class="cbtn tiny" id="aiRecCancel">বাতিল</button>
+      <button type="button" class="cbtn tiny primary" id="aiRecStop">থামান ও যোগ করুন</button>
+    </span>
+  </div>
   <form class="chat-input" id="aiForm2">
     <button type="button" class="cbtn icon" id="aiAttach2" title="ছবি, অডিও বা .md / .txt ফাইল" aria-label="সংযুক্ত করুন">📎</button>
+    <button type="button" class="cbtn icon" id="aiRec2" title="সরাসরি ভয়েস রেকর্ড করুন" aria-label="ভয়েস রেকর্ড করুন">🎙</button>
     <input type="file" id="aiFile2" accept="image/*,audio/*,.m4a,.mp3,.wav,.ogg,.oga,.opus,.aac,.amr,.3gp,.webm,.flac,text/plain,.md,.markdown,.txt,.text,.csv,.json,.log" multiple hidden>
-    <textarea id="aiText2" rows="1" placeholder="ডাক্তার যা বললেন লিখুন বা ছবি/অডিও দিন…" spellcheck="false"></textarea>
+    <textarea id="aiText2" rows="1" placeholder="লিখুন, বা 📎 ছবি/অডিও দিন…" spellcheck="false"></textarea>
     <button type="submit" class="cbtn primary" id="aiSend2">পাঠান</button>
   </form>
 </aside>
+
+<!-- site-wide quick search modal -->
+<div id="searchModal" role="dialog" aria-modal="true" aria-label="গাইডে খুঁজুন">
+  <div class="sr-box">
+    <div class="sr-head">
+      <span>🔍</span>
+      <input id="srInput" type="search" placeholder="যেকোনো বিষয় খুঁজুন (যেমন: Form C, হাওড়া, CMC 900B, ব্যাংক, Gonal-F…)" autocomplete="off">
+      <button type="button" class="cbtn tiny" id="srClose" aria-label="বন্ধ করুন">✕</button>
+    </div>
+    <div class="sr-body" id="srBody"></div>
+  </div>
+</div>
+
+<!-- mobile bottom quick navigation bar -->
+<nav class="mnav" aria-label="দ্রুত নেভিগেশন">
+  <a href="#verdict" data-mnav="verdict"><i>◆</i><span>হোম</span></a>
+  <a href="#steps" data-mnav="steps"><i>①</i><span>ধাপ</span></a>
+  <a href="#stay" data-mnav="stay"><i>⌂</i><span>থাকা</span></a>
+  <button type="button" id="mSearchBtn"><i>🔍</i><span>খুঁজুন</span></button>
+  <button type="button" id="mAiBtn" class="mnav-ai"><i>✦</i><span>Ask AI</span></button>
+</nav>
 
 <!-- ============ CENTRE PROFILE VIEW (JS-rendered) ============ -->
 <section id="centre">
@@ -6172,6 +6326,7 @@ function route(){
   if(!found){ document.getElementById('verdict').classList.add('active'); }
   if(base==='centre') renderCentre(arg);
   document.querySelectorAll('.sidenav a').forEach(a=>a.classList.toggle('active', a.dataset.nav===base || (base==='centre'&&a.dataset.centre===arg)));
+  document.querySelectorAll('.mnav a[data-mnav]').forEach(a=>a.classList.toggle('active', a.dataset.mnav===base || (!found && a.dataset.mnav==='verdict')));
   closeNav();
   if(base!=='centre') document.title='IVF ভারত গাইড — '+(document.querySelector('#'+base+' h2, #'+base+' h1')?.textContent.replace(/^[০-৯\d]+\.\s*/,'').slice(0,50)||'');
   window.scrollTo({top:0,behavior:'auto'}); onScroll();
@@ -6752,11 +6907,22 @@ function aiAudioMime(file){
   if(t.startsWith('audio/')) return t;
   return '';
 }
+function aiFmtSize(bytes){
+  if(!bytes && bytes!==0) return '';
+  return bytes < 1024*1024 ? Math.max(1,Math.round(bytes/1024))+' KB' : (bytes/(1024*1024)).toFixed(1)+' MB';
+}
+function aiClearFiles(){
+  aiFiles.forEach(f=>{ if(f.url){ try{ URL.revokeObjectURL(f.url); }catch(e){} } });
+  aiFiles = [];
+  aiRenderFiles();
+}
 function aiRenderFiles(){
   const box = document.getElementById('aiFiles2'); if(!box) return;
   box.innerHTML = aiFiles.map((f,i)=>{
     const ic = f.kind==='audio' ? '🎙' : f.b64 ? '🖼' : '📄';
-    return `<span class="fchip">${ic} ${aiEsc(f.name)} <button data-rmf="${i}" aria-label="বাদ দিন">×</button></span>`;
+    const sz = f.size ? ` <small>(${aiFmtSize(f.size)})</small>` : '';
+    const aud = f.kind==='audio' && f.url ? `<audio controls preload="metadata" src="${f.url}"></audio>` : '';
+    return `<span class="fchip${f.kind==='audio'?' audio':''}">${ic} ${aiEsc(f.name)}${sz} <button data-rmf="${i}" aria-label="বাদ দিন">×</button>${aud}</span>`;
   }).join('');
 }
 function aiAddFile(file){
@@ -6773,9 +6939,12 @@ function aiAddFile(file){
   if(file.size > maxMB*1024*1024){ aiPush('bot',`ফাইলটি খুব বড় (${maxMB} MB-এর বেশি)। ছোট করে আবার দিন।`); return; }
   const rd = new FileReader();
   rd.onload = ()=>{
-    if(isImg) aiFiles.push({name:file.name, kind:'image', mime:file.type, b64:String(rd.result).split(',')[1]});
-    else if(isAudio) aiFiles.push({name:file.name, kind:'audio', mime:audioMime, b64:String(rd.result).split(',')[1], blob:file});
-    else aiFiles.push({name:file.name, kind:'text', text:String(rd.result)});
+    if(isImg) aiFiles.push({name:file.name, kind:'image', size:file.size, mime:file.type, b64:String(rd.result).split(',')[1]});
+    else if(isAudio){
+      let url = ''; try{ url = URL.createObjectURL(file); }catch(e){}
+      aiFiles.push({name:file.name, kind:'audio', size:file.size, mime:audioMime, b64:String(rd.result).split(',')[1], blob:file, url});
+    }
+    else aiFiles.push({name:file.name, kind:'text', size:file.size, text:String(rd.result)});
     aiRenderFiles();
   };
   (isImg || isAudio) ? rd.readAsDataURL(file) : rd.readAsText(file);
@@ -6812,7 +6981,7 @@ async function aiSubmit(q){
     thinking.querySelector('.bub').innerHTML = '<b>উত্তর আনা গেল না।</b><br>'+aiEsc(e.message);
   }finally{
     clearInterval(tick);
-    aiFiles = []; aiRenderFiles();
+    aiClearFiles();
     aiBusy = false;
     if(btn){ btn.disabled = false; btn.textContent = 'পাঠান'; }
     const log = document.getElementById('aiLog2'); if(log) log.scrollTop = log.scrollHeight;
@@ -6885,19 +7054,78 @@ function initChat(){
   document.getElementById('aiFile2').addEventListener('change', e=>{ [...e.target.files].forEach(aiAddFile); e.target.value=''; });
   document.getElementById('aiFiles2').addEventListener('click', e=>{
     const b = e.target.closest('[data-rmf]'); if(!b) return;
-    aiFiles.splice(+b.dataset.rmf,1); aiRenderFiles();
+    const idx = +b.dataset.rmf, f = aiFiles[idx];
+    if(f && f.url){ try{ URL.revokeObjectURL(f.url); }catch(err){} }
+    aiFiles.splice(idx,1); aiRenderFiles();
   });
   document.getElementById('aiChips2').addEventListener('click', e=>{
     const b = e.target.closest('[data-q]'); if(!b) return; aiSubmit(b.dataset.q);
   });
   document.getElementById('aiReset2').addEventListener('click', ()=>{
-    aiHistory = []; aiSaveHist(); aiFiles = []; aiRenderFiles();
+    aiHistory = []; aiSaveHist(); aiClearFiles();
     aiPaintLog();
   });
   const ta = document.getElementById('aiText2');
   ta.addEventListener('input', ()=>{ ta.style.height='auto'; ta.style.height = Math.min(ta.scrollHeight,140)+'px'; });
   ta.addEventListener('keydown', e=>{ if(e.key==='Enter' && !e.shiftKey){ e.preventDefault(); aiSubmit(); } });
   aiLoadKB();
+
+  /* ---- in-browser voice recording ---- */
+  const recBtn = document.getElementById('aiRec2'), recBar = document.getElementById('aiRecBar'),
+        recTime = document.getElementById('aiRecTime'), recStop = document.getElementById('aiRecStop'),
+        recCancel = document.getElementById('aiRecCancel');
+  let recObj = null, recStream = null, recChunks = [], recTimer = null, recSec = 0, recDrop = false;
+  const stopTracks = ()=>{ if(recStream){ recStream.getTracks().forEach(t=>t.stop()); recStream = null; } };
+  const resetRecUI = ()=>{
+    clearInterval(recTimer); recTimer = null; recSec = 0;
+    if(recBtn) recBtn.classList.remove('rec');
+    if(recBar) recBar.hidden = true;
+    stopTracks();
+  };
+  const stopRec = (cancel)=>{
+    recDrop = !!cancel;
+    if(recObj && recObj.state !== 'inactive') recObj.stop();
+    else resetRecUI();
+  };
+  if(recBtn) recBtn.addEventListener('click', async ()=>{
+    if(recObj && recObj.state === 'recording'){ stopRec(false); return; }
+    if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || typeof MediaRecorder === 'undefined'){
+      aiPush('bot','এই ব্রাউজারে সরাসরি মাইক রেকর্ডিং সমর্থিত নয়। ফোনের রেকর্ডার অ্যাপে রেকর্ড করে 📎 বাটন দিয়ে অডিও ফাইল দিন।');
+      return;
+    }
+    try{
+      recStream = await navigator.mediaDevices.getUserMedia({audio:true});
+      const cand = ['audio/webm;codecs=opus','audio/webm','audio/mp4','audio/ogg;codecs=opus'].find(t=>MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(t)) || '';
+      recChunks = []; recDrop = false;
+      recObj = cand ? new MediaRecorder(recStream, {mimeType:cand}) : new MediaRecorder(recStream);
+      recObj.ondataavailable = e=>{ if(e.data && e.data.size) recChunks.push(e.data); };
+      recObj.onstop = ()=>{
+        const mime = (recObj && recObj.mimeType) || cand || 'audio/webm';
+        const ext = /mp4|aac/i.test(mime) ? 'm4a' : /ogg/i.test(mime) ? 'ogg' : 'webm';
+        const blob = new Blob(recChunks, {type:mime});
+        const drop = recDrop;
+        resetRecUI();
+        if(!drop && blob.size > 0){
+          const d = new Date(), p = n=>String(n).padStart(2,'0');
+          const fname = `voice_${p(d.getHours())}${p(d.getMinutes())}${p(d.getSeconds())}.${ext}`;
+          aiAddFile(new File([blob], fname, {type:mime}));
+        }
+      };
+      recObj.start();
+      recBtn.classList.add('rec');
+      if(recBar) recBar.hidden = false;
+      if(recTime) recTime.textContent = '0:00';
+      recTimer = setInterval(()=>{
+        recSec++;
+        if(recTime) recTime.textContent = Math.floor(recSec/60)+':'+String(recSec%60).padStart(2,'0');
+      }, 1000);
+    }catch(err){
+      resetRecUI();
+      aiPush('bot','মাইক্রোফোনের অনুমতি পাওয়া যায়নি। ব্রাউজার সেটিংস থেকে মাইক allow করুন, অথবা 📎 দিয়ে রেকর্ড করা ফাইল দিন।');
+    }
+  });
+  if(recStop) recStop.addEventListener('click', ()=>stopRec(false));
+  if(recCancel) recCancel.addEventListener('click', ()=>stopRec(true));
 
   /* ---- floating dock ---- */
   const fab=document.getElementById('aiFab'), dock=document.getElementById('aiDock'),
@@ -6919,6 +7147,7 @@ function initChat(){
   if(scrim) scrim.addEventListener('click', closeDock);
   document.addEventListener('keydown', e=>{ if(e.key==='Escape' && dock.classList.contains('open')) closeDock(); });
   const opener=document.getElementById('aiOpen'); if(opener) opener.addEventListener('click', openDock);
+  const mAi=document.getElementById('mAiBtn'); if(mAi) mAi.addEventListener('click', openDock);
 
   aiPaintLog();
 }
@@ -6928,13 +7157,13 @@ function aiPaintLog(){
   const log=document.getElementById('aiLog2'); if(!log) return;
   log.innerHTML='';
   if(!aiHistory.length){
-    aiPush('bot','**আসসালামু আলাইকুম।** আমি এই গাইডের সব তথ্য জানি, এবং **আপনার স্ত্রীর কেসটাও মনে রেখেছি** — এক ওভারি, ৬.৯ সেমি সিস্ট, AMH ৩.০১, আপনার রিপোর্ট স্বাভাবিক।\n\n**ডাক্তার যা বললেন লিখে দিন, অথবা অডিও রেকর্ডিং/ফাইল/ছবি দিন** — তামিল, ইংরেজি বা বাংলা যে ভাষায়ই হোক বুঝে নিয়ে বলব কোনটা ঠিক, কোনটা নিয়ে প্রশ্ন করা দরকার।');
+    aiPush('bot','**আসসালামু আলাইকুম।** আমি এই গাইডের সব তথ্য জানি, এবং **আপনার স্ত্রীর কেসটাও মনে রেখেছি** — এক ওভারি, ৬.৯ সেমি সিস্ট, AMH ৩.০১, আপনার রিপোর্ট স্বাভাবিক।\n\n**ডাক্তার যা বললেন লিখে দিন, মাইক (🎙) দিয়ে রেকর্ড করুন, অথবা ফাইল/ছবি/অডিও দিন** — তামিল, ইংরেজি বা বাংলা যে ভাষায়ই হোক বুঝে নিয়ে বলব কোনটা ঠিক, কোনটা নিয়ে প্রশ্ন করা দরকার।');
     const chips=document.getElementById('aiChips2');
     if(chips) chips.innerHTML = [
+      ['এই অডিও বা লেখায় ডাক্তার/স্টাফ কী বলেছেন সহজ বাংলায় অনুবাদ করে বুঝিয়ে দিন।','তামিল/অডিও অনুবাদ'],
       ['ডাক্তার আগে সিস্টের অপারেশন করতে বলেছেন। আমার স্ত্রীর একটাই ওভারি। এটা কি ঠিক?','অপারেশন বলেছেন — ঠিক?'],
       ['ডাক্তার ICSI করতে বলেছেন। এটা কি আমাদের লাগবে?','ICSI লাগবে?'],
       ['ডাক্তার ট্রান্সফারের আগে ২-৩ মাস ইনজেকশন দিতে বলেছেন। প্রমাণ কী?','২-৩ মাস ইনজেকশন?'],
-      ['আজকের কথাগুলো ফাইলে দিলাম। কোনটা ঠিক, কোনটা নিয়ে প্রশ্ন করব?','ফাইল দিলাম — যাচাই করুন'],
       ['আমাদের এখন ঠিক কী করা উচিত?','এখন কী করা উচিত?']
     ].map(([q,l])=>`<button class="chip" data-q="${q.replace(/"/g,'&quot;')}">${l}</button>`).join('');
   }else{
@@ -7152,6 +7381,128 @@ function renderCycles(){
   convertRupees(box);
 }
 
+function initTheme(){
+  const btn = document.getElementById('themeBtn'); if(!btn) return;
+  const sysDark = () => window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+  const apply = (mode) => {
+    const dark = mode === 'dark' || (mode !== 'light' && sysDark());
+    if(mode === 'dark' || mode === 'light') document.documentElement.setAttribute('data-theme', mode);
+    else document.documentElement.removeAttribute('data-theme');
+    btn.textContent = dark ? '☀️' : '🌙';
+    btn.title = dark ? 'লাইট মোড চালু করুন' : 'ডার্ক মোড চালু করুন';
+  };
+  let saved = ''; try{ saved = localStorage.getItem('ivf_theme') || ''; }catch(e){}
+  apply(saved);
+  btn.addEventListener('click', ()=>{
+    const cur = document.documentElement.getAttribute('data-theme');
+    const isDark = cur ? cur === 'dark' : sysDark();
+    const next = isDark ? 'light' : 'dark';
+    try{ localStorage.setItem('ivf_theme', next); }catch(e){}
+    apply(next);
+  });
+}
+
+function initSearch(){
+  const modal = document.getElementById('searchModal'), inp = document.getElementById('srInput'),
+        body = document.getElementById('srBody'), closeBtn = document.getElementById('srClose'),
+        openBtn = document.getElementById('searchBtn'), mBtn = document.getElementById('mSearchBtn');
+  if(!modal || !inp || !body) return;
+  const hints = ['Form C','হাওড়া','মারকুইস','CMC 900B','অপারেশন','ICSI','Gonal-F','ব্যাংক','ভিসা','সিম'];
+  let idx = null;
+  const buildIdx = () => {
+    if(idx) return idx;
+    idx = [];
+    document.querySelectorAll('body > section').forEach(sec=>{
+      if(!sec.id || sec.id==='centre') return;
+      const h = sec.querySelector('h2,h1');
+      const hc = h ? h.cloneNode(true) : null;
+      if(hc) hc.querySelectorAll('.h2sub').forEach(s=>s.remove());
+      const title = (hc ? hc.textContent : sec.id).replace(/\s+/g,' ').trim();
+      const text = (sec.innerText || sec.textContent || '').replace(/\s+/g,' ').trim();
+      idx.push({hash:'#'+sec.id, id:sec.id, title, text, low:text.toLowerCase(), titleLow:title.toLowerCase()});
+    });
+    if(typeof CENTRES !== 'undefined'){
+      CENTRES.forEach(c=>{
+        const title = `${c.name} (${c.cityName||c.city})`;
+        const text = [c.short,c.why,c.bd,c.notes].flat().filter(Boolean).join(' ');
+        idx.push({hash:'#centre/'+c.id, id:'centre', title, text, low:(title+' '+text).toLowerCase(), titleLow:title.toLowerCase()});
+      });
+    }
+    return idx;
+  };
+  const render = (q) => {
+    const term = (q||'').trim();
+    if(!term){
+      body.innerHTML = `<div class="small muted">জনপ্রিয় খোঁজ:</div><div class="sr-hints">${hints.map(h=>`<button type="button" class="chip" data-sq="${esc(h)}">${esc(h)}</button>`).join('')}</div><div class="small muted">টিপস: যেকোনো বাংলা বা ইংরেজি শব্দ লিখুন — সঙ্গে সঙ্গে সেই সেকশন খুলে যাবে।</div>`;
+      return;
+    }
+    const low = term.toLowerCase();
+    const hits = buildIdx().map(it=>{
+      const ti = it.titleLow.indexOf(low), bi = it.low.indexOf(low);
+      if(ti < 0 && bi < 0) return null;
+      const score = (ti >= 0 ? 10 : 0) + (bi >= 0 ? 1 : 0);
+      const pos = bi >= 0 ? bi : 0;
+      const raw = it.text.slice(Math.max(0, pos - 45), pos + 135);
+      const snip = esc(raw).replace(new RegExp(term.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'), 'gi'), m=>`<mark>${m}</mark>`);
+      return {it, score, snip};
+    }).filter(Boolean).sort((a,b)=>b.score-a.score).slice(0,12);
+    if(!hits.length){
+      body.innerHTML = `<div class="muted small" style="padding:.8rem 0">“${esc(term)}” দিয়ে কিছু পাওয়া যায়নি। অন্য শব্দে চেষ্টা করুন বা Ask AI-কে জিজ্ঞেস করুন।</div>`;
+      return;
+    }
+    body.innerHTML = hits.map(h=>`<a class="sr-item" href="${h.it.hash}" data-sgo="${h.it.hash}"><b>${esc(h.it.title)}</b><small>…${h.snip}…</small></a>`).join('');
+  };
+  const open = (preset) => {
+    modal.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    if(preset != null) inp.value = preset;
+    render(inp.value);
+    setTimeout(()=>{ inp.focus(); inp.select(); }, 50);
+  };
+  const close = () => {
+    modal.classList.remove('open');
+    if(!document.body.classList.contains('ai-open')) document.body.style.overflow = '';
+  };
+  if(openBtn) openBtn.addEventListener('click', ()=>open());
+  if(mBtn) mBtn.addEventListener('click', ()=>open());
+  if(closeBtn) closeBtn.addEventListener('click', close);
+  modal.addEventListener('click', e=>{ if(e.target===modal) close(); });
+  inp.addEventListener('input', ()=>render(inp.value));
+  body.addEventListener('click', e=>{
+    const chip = e.target.closest('[data-sq]');
+    if(chip){ inp.value = chip.dataset.sq; render(inp.value); return; }
+    const go = e.target.closest('[data-sgo]');
+    if(go){ close(); }
+  });
+  document.addEventListener('keydown', e=>{
+    if((e.ctrlKey||e.metaKey) && e.key.toLowerCase()==='k'){ e.preventDefault(); open(); }
+    else if(e.key==='Escape' && modal.classList.contains('open')) close();
+  });
+
+  /* sidebar quick filter */
+  const sf = document.getElementById('snFilter'), empty = document.getElementById('snEmpty'), fullBtn = document.getElementById('snOpenFull');
+  if(sf){
+    sf.addEventListener('input', ()=>{
+      const q = sf.value.trim().toLowerCase();
+      let vis = 0;
+      document.querySelectorAll('.sidenav .sn-group').forEach(g=>{
+        let gVis = 0;
+        g.querySelectorAll('a').forEach(a=>{
+          const show = !q || a.textContent.toLowerCase().includes(q);
+          a.style.display = show ? '' : 'none';
+          if(show){ gVis++; vis++; }
+        });
+        g.style.display = gVis ? '' : 'none';
+      });
+      if(empty) empty.style.display = (q && !vis) ? 'block' : 'none';
+    });
+    sf.addEventListener('keydown', e=>{
+      if(e.key==='Enter' && sf.value.trim()){ e.preventDefault(); closeNav(); open(sf.value.trim()); }
+    });
+  }
+  if(fullBtn && sf) fullBtn.addEventListener('click', ()=>{ closeNav(); open(sf.value.trim()); });
+}
+
 document.addEventListener('DOMContentLoaded', ()=>{
   document.querySelectorAll('body > section').forEach(s=>s.classList.add('view'));
   document.addEventListener('click', e=>{ const b=e.target.closest('[data-cyc]'); if(!b) return; cycPick=b.dataset.cyc; renderCycles(); });
@@ -7159,7 +7510,7 @@ document.addEventListener('DOMContentLoaded', ()=>{
   const mb=document.getElementById('menuBtn'); if(mb) mb.addEventListener('click', toggleNav);
   const sc=document.getElementById('scrim'); if(sc) sc.addEventListener('click', closeNav);
   document.addEventListener('keydown', e=>{ if(e.key==='Escape') closeNav(); });
-  convertRupees(document.body); renderMoney(); renderHome(); renderBudget(); renderCycles(); renderProfiles(); renderIvf(); renderIvfCost(); renderIvfPub(); renderIvfTravel(); initChat(); addProfileLinks(); initPlanner(); route();
+  convertRupees(document.body); renderMoney(); renderHome(); renderBudget(); renderCycles(); renderProfiles(); renderIvf(); renderIvfCost(); renderIvfPub(); renderIvfTravel(); initChat(); initTheme(); initSearch(); addProfileLinks(); initPlanner(); route();
   document.addEventListener('click', e=>{
     const a=e.target.closest('[data-scroll]'); if(!a) return;
     e.preventDefault();
